@@ -46,7 +46,9 @@
                 <p class="text-gray-500 mb-6 md:mb-8">
                     <span class="font-semibold">Next steps:</span>
                 {% if complete %}
-                    GRIIDC will review the dataset and contact you with any questions or requests for additional information. Please respond to emails in a timely manner. Once the review is finalized, you will receive an email.
+                    GRIIDC will review your dataset and reach out with any questions or requests for additional information.
+                    Please retain copies of your dataset until the data package review process has been completed and the dataset is made publicly available.
+                    You will receive an email once the review is finalized.
                 {% else %}
                     <a href="{{ url('pelagos_app_ui_datasetsubmission_default') }}?udi={{datasetSubmission.dataset.udi}}" class="pagelink">Submit dataset</a>.
                 {% endif %}
