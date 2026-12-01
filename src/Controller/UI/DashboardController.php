@@ -47,5 +47,4 @@ final class DashboardController extends AbstractController
             'researchGroups' => $researchGroups,
         ]);
     }
-
 }
