@@ -254,7 +254,7 @@ class DatasetSubmissionController extends AbstractController
      */
     #[IsGranted('CAN_EDIT', subject: 'datasetSubmission')]
     #[Route(path: '/api/datasetSubmission/{datasetSubmission}', name: 'pelagos_api_dataset_submission_save', methods: ['POST'])]
-    public function saveSubmission(DatasetSubmission $datasetSubmission, Request $request, FormFactoryInterface $formFactory, EntityManagerInterface $entityManager) : Response
+    public function saveSubmission(DatasetSubmission $datasetSubmission, Request $request, FormFactoryInterface $formFactory, EntityManagerInterface $entityManager): Response
     {
         $statusData = ['success' => true];
         $statusCode = 200;
