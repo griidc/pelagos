@@ -41,7 +41,7 @@
                         </div>
                         <div class="grid items-center justify-center">
                             <div></div>
-                            <button type="button" class="hidden deleteContactButton button button-regular button-form">Delete</button>
+                            <button type="button" class="{{ contact.vars.data.primaryContact ? 'hidden' : 'visible' }} deleteContactButton button button-regular button-form">Delete</button>
                         </div>
                         <div class="col-span-2 bottom-hr">
                             <hr class="w-full mt-4 border-gray-300 {{ form.datasetContacts|length > 1 ? '' : 'hidden' }}">
@@ -50,7 +50,7 @@
                     {% endfor %}
                 </div>
 
-                <div class="mb-4">
+                <div class="my-4">
                     <button type="button" id="addContactButton" class="text-left text-sm button button-regular button-form">Add Contact</button>
                 </div>
 
