@@ -3,20 +3,22 @@
 namespace App\Serializer;
 
 use App\Entity\Dataset;
+use App\Util\KeywordResolver;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
 class DatasetNormalizer implements NormalizerInterface
 {
     public function __construct(
         private NormalizerInterface $normalizer,
+        private KeywordResolver $keywordResolver,
     ) {
     }
 
-    public function normalize(mixed $object, ?string $format = null, array $context = []): array|bool|float|int|string|null
+    public function normalize(mixed $data, ?string $format = null, array $context = []): array|\ArrayObject|bool|float|int|string|null
     {
-        $data = $this->normalizer->normalize($object, $format, $context);
+        $normalized = $this->normalizer->normalize($data, $format, $context);
 
-        if ($object instanceof Dataset && is_array($data) && isset($data['landingPage'])) {
+        if ($data instanceof Dataset && is_array($normalized) && isset($normalized['landingPage'])) {
             $groups = $context['groups'] ?? [];
 
             $host = match ($groups) {
@@ -25,11 +27,38 @@ class DatasetNormalizer implements NormalizerInterface
                 default => 'data.griidc.org',
             };
 
-            $udi = $object->getUdi();
-            $data['landingPage'] = 'https://' . $host . '/data/' . $udi;
+            $udi = $data->getUdi();
+            $normalized['landingPage'] = 'https://' . $host . '/data/' . $udi;
         }
 
-        return $data;
+        if ($data instanceof Dataset && is_array($normalized)) {
+            foreach (['anzsrcKeywords', 'gcmdKeywords'] as $keywordField) {
+                if (!isset($normalized[$keywordField]) || !is_array($normalized[$keywordField])) {
+                    continue;
+                }
+
+                $paths = [];
+                foreach ($normalized[$keywordField] as $keywordId) {
+                    if (!is_int($keywordId)) {
+                        continue;
+                    }
+
+                    $displayPath = $this->keywordResolver->getDisplayPath($keywordId);
+                    if (null !== $displayPath && '' !== trim($displayPath)) {
+                        // Remove root GCMD taxonomy prefixes so reports contain only the meaningful path.
+                        if ('gcmdKeywords' === $keywordField) {
+                            $displayPath = preg_replace('/^(?:Science Keywords\s*>\s*)?(?:Earth Science\s*>\s*)?/i', '', $displayPath) ?? $displayPath;
+                        }
+
+                        $paths[] = $displayPath;
+                    }
+                }
+
+                $normalized[$keywordField] = implode('|', $paths);
+            }
+        }
+
+        return $normalized;
     }
 
     public function supportsNormalization(mixed $data, ?string $format = null, array $context = []): bool

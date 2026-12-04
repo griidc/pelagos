@@ -1179,43 +1179,20 @@ class Dataset extends Entity
      * Get ANZRC keywords as a string.
      */
     #[Groups(['grp-datasets-keywords-report', 'all-datasets-keywords-report'])]
-    public function getAnzsrcKeywords(): ?string
+    public function getAnzsrcKeywords(): ?array
     {
-        $keywords = $this->getKeywordsByType(KeywordType::TYPE_ANZSRC);
-        return implode('|', $this->makeUniqueKeywordDictionary($keywords));
+        $keywords = $this->getKeywordIdsByType(KeywordType::TYPE_ANZSRC);
+        return $keywords;
     }
 
     /**
      * Get GCMD keywords as a string.
      */
     #[Groups(['grp-datasets-keywords-report', 'all-datasets-keywords-report'])]
-    public function getGcmdKeywords(): ?string
+    public function getGcmdKeywords(): ?array
     {
-        $keywords = $this->getKeywordsByType(KeywordType::TYPE_GCMD);
-        return implode('|', array_diff($this->makeUniqueKeywordDictionary($keywords), ['Science Keywords', 'Earth Science']));
-    }
-
-    /**
-     * Make a unique dictionary of keywords.
-     */
-    private function makeUniqueKeywordDictionary(?Collection $keywords): array
-    {
-        $dictionary = [];
-
-        if ($keywords instanceof Collection) {
-            foreach ($keywords as $keyword) {
-                $keywordParts = explode('>', $keyword->getDisplayPath());
-                foreach ($keywordParts as $part) {
-                    $part = trim($part);
-                    $part = strtolower($part);
-                    $dictionary[] = ucwords($part);
-                }
-            }
-        }
-
-        sort($dictionary);
-
-        return array_unique($dictionary);
+        $keywords = $this->getKeywordIdsByType(KeywordType::TYPE_GCMD);
+        return $keywords;
     }
 
     /**
@@ -1261,6 +1238,27 @@ class Dataset extends Entity
         return $keywords?->filter(function (Keyword $keyword) use ($type) {
                 return $keyword->getType() === $type;
         });
+    }
+
+    /** Get keyword IDs by type */
+    public function getKeywordIdsByType(KeywordType $type): ?array
+    {
+        $ids = [];
+        $keywords = $this->getDatasetSubmission()?->getKeywords();
+
+        $filteredKeywords = $keywords?->filter(function (Keyword $keyword) use ($type) {
+            return $keyword->getType() === $type;
+        });
+
+        if (null === $filteredKeywords || $filteredKeywords->isEmpty()) {
+            return [];
+        }
+
+        foreach ($filteredKeywords as $keyword) {
+            $ids[] = $keyword->getID();
+        }
+
+        return $ids;
     }
 
     /**
