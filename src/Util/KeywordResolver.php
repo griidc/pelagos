@@ -27,7 +27,7 @@ class KeywordResolver
         $this->entityManager = $entityManager;
     }
 
-    /** 
+    /**
      * Method to look up display path by keyword ID.
      */
     public function getDisplayPath(int $id): ?string
