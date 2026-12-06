@@ -12,10 +12,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@alpinejs/collapse@npm:^3.16.3":
-  version: 3.16.3
-  resolution: "@alpinejs/collapse@npm:3.16.3"
-  checksum: 10c0/eade0bf09df876bbafcb910b3041c741c67eb09279584fd4de6665a73a7f76967e96116c0a12b6bfe11ff9cd9f86c4cb6c73831c8ba9fcf472d6f5779fdffca5
+"@alpinejs/collapse@npm:^3.17.6":
+  version: 3.17.6
+  resolution: "@alpinejs/collapse@npm:3.17.6"
+  checksum: 10c0/49e618eb001e94cf902bcc22c050c107ac834122bdfd722280bfd60837091964162406e7c008225c249d7f5242136eaab54c26678996f7bda4b90f970156101d
   languageName: node
   linkType: hard
 
@@ -9932,7 +9932,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "root-workspace-0b6124@workspace:."
   dependencies:
-    "@alpinejs/collapse": "npm:^3.16.3"
+    "@alpinejs/collapse": "npm:^3.17.6"
     "@babel/core": "npm:^7.29.6"
     "@babel/preset-env": "npm:7.29.7"
     "@babel/preset-react": "npm:^7.28.5"
