@@ -81,7 +81,7 @@ class ReportController extends AbstractController
         FundingOrganizationRepository $fundingOrganizationRepository,
         DatasetRepository $datasetRepository,
         SerializerInterface $serialzer,
-        ?string $shortName,
+        #[\Symfony\Component\HttpKernel\Attribute\MapQueryParameter('shortName')] ?string $shortName = null
     ): Response {
         return $this->generateDatasetAndKeywordsReport(
             $fundingOrganizationRepository,
@@ -123,7 +123,7 @@ class ReportController extends AbstractController
             $fundingOrganization = $fundingOrganizationRepository->findOneBy(['shortName' => $shortName]);
             $datasets = $fundingOrganization?->getDatasets()?->toArray() ?? [];
         } else {
-            $datasets = $datasetRepository->findAllAsCollection()->toArray();
+            $datasets = $datasetRepository->findAll();
         }
 
         $allowedLifecycleStatuses = [

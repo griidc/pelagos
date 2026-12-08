@@ -4,11 +4,13 @@ namespace App\Serializer;
 
 use App\Entity\Dataset;
 use App\Util\KeywordResolver;
+use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Serializer\Normalizer\NormalizerInterface;
 
 class DatasetNormalizer implements NormalizerInterface
 {
     public function __construct(
+        #[Autowire(service: 'serializer.normalizer.object')]
         private NormalizerInterface $normalizer,
         private KeywordResolver $keywordResolver,
     ) {
@@ -17,7 +19,6 @@ class DatasetNormalizer implements NormalizerInterface
     public function normalize(mixed $data, ?string $format = null, array $context = []): array|\ArrayObject|bool|float|int|string|null
     {
         $normalized = $this->normalizer->normalize($data, $format, $context);
-
         if ($data instanceof Dataset && is_array($normalized) && isset($normalized['landingPage'])) {
             $groups = $context['groups'] ?? [];
 

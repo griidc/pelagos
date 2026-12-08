@@ -299,16 +299,6 @@ class DatasetRepository extends ServiceEntityRepository
     }
 
     /**
-     * Find all datasets as a Collection.
-     *
-     * @return Collection<int, Dataset>
-     */
-    public function findAllAsCollection(): Collection
-    {
-        return new ArrayCollection($this->findAll());
-    }
-
-    /**
      * Get datasets based on associated funders.
      *
      * @return array an array of Datasets
