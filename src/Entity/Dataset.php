@@ -99,7 +99,7 @@ class Dataset extends Entity
      */
     #[ORM\Column(type: 'text', nullable: true)]
     #[Serializer\Groups(['card', 'search'])]
-    #[Groups(['grp-dk-report', 'remotely-hosted-dataset-report', 'search', 'cold-stored-report', 'cold-storage-candidate'])]
+    #[Groups(['grp-datasets-keywords-report', 'all-datasets-keywords-report', 'remotely-hosted-dataset-report', 'search', 'cold-stored-report', 'cold-storage-candidate'])]
     protected $udi;
 
     /**
@@ -109,7 +109,7 @@ class Dataset extends Entity
      */
     #[ORM\Column(type: 'text', nullable: true)]
     #[Serializer\Groups(['card', 'search'])]
-    #[Groups(['grp-dk-report', 'search'])]
+    #[Groups(['grp-datasets-keywords-report', 'all-datasets-keywords-report', 'search'])]
     protected $title;
 
     /**
@@ -481,7 +481,7 @@ class Dataset extends Entity
     /**
      * Get the DOI string for this Dataset.
      */
-    #[Groups(['grp-dk-report', 'search'])]
+    #[Groups(['grp-datasets-keywords-report', 'all-datasets-keywords-report', 'search'])]
     #[SerializedName('doi')]
     public function getDoiString(): string
     {
@@ -969,7 +969,7 @@ class Dataset extends Entity
     /**
      * Does this Dataset have a spatial extent?
      */
-    #[Groups(['grp-dk-report'])]
+    #[Groups(['grp-datasets-keywords-report', 'all-datasets-keywords-report'])]
     #[SerializedName('hasSpatialExtent')]
     public function hasSpatialExtent(): string
     {
@@ -1182,7 +1182,7 @@ class Dataset extends Entity
     /**
      * Get Dataset Lifecycle Status as a string.
      */
-    #[Groups(['grp-dk-report', 'search', 'cold-storage-candidate'])]
+    #[Groups(['grp-datasets-keywords-report', 'all-datasets-keywords-report', 'search', 'cold-storage-candidate'])]
     #[SerializedName('datasetLifecycleStatus')]
     public function getDatasetLifecycleStatusString(): string
     {
@@ -1192,7 +1192,7 @@ class Dataset extends Entity
     /**
      * Get a link to the dataset landing page.
      */
-    #[Groups(['grp-dk-report'])]
+    #[Groups(['grp-datasets-keywords-report', 'all-datasets-keywords-report'])]
     public function getLandingPage(): string
     {
         return 'https://grp.griidc.org/data/' . $this->getUdi();
@@ -1201,50 +1201,27 @@ class Dataset extends Entity
     /**
      * Get ANZRC keywords as a string.
      */
-    #[Groups(['grp-dk-report'])]
-    public function getAnzsrcKeywords(): ?string
+    #[Groups(['grp-datasets-keywords-report', 'all-datasets-keywords-report'])]
+    public function getAnzsrcKeywords(): ?array
     {
-        $keywords = $this->getKeywordsByType(KeywordType::TYPE_ANZSRC);
-        return implode('|', $this->makeUniqueKeywordDictionary($keywords));
+        $keywords = $this->getKeywordIdsByType(KeywordType::TYPE_ANZSRC);
+        return $keywords;
     }
 
     /**
      * Get GCMD keywords as a string.
      */
-    #[Groups(['grp-dk-report'])]
-    public function getGcmdKeywords(): ?string
+    #[Groups(['grp-datasets-keywords-report', 'all-datasets-keywords-report'])]
+    public function getGcmdKeywords(): ?array
     {
-        $keywords = $this->getKeywordsByType(KeywordType::TYPE_GCMD);
-        return implode('|', array_diff($this->makeUniqueKeywordDictionary($keywords), ['Science Keywords', 'Earth Science']));
-    }
-
-    /**
-     * Make a unique dictionary of keywords.
-     */
-    private function makeUniqueKeywordDictionary(?Collection $keywords): array
-    {
-        $dictionary = [];
-
-        if ($keywords instanceof Collection) {
-            foreach ($keywords as $keyword) {
-                $keywordParts = explode('>', $keyword->getDisplayPath());
-                foreach ($keywordParts as $part) {
-                    $part = trim($part);
-                    $part = strtolower($part);
-                    $dictionary[] = ucwords($part);
-                }
-            }
-        }
-
-        sort($dictionary);
-
-        return array_unique($dictionary);
+        $keywords = $this->getKeywordIdsByType(KeywordType::TYPE_GCMD);
+        return $keywords;
     }
 
     /**
      * Get theme keywords as string.
      */
-    #[Groups(['grp-dk-report'])]
+    #[Groups(['grp-datasets-keywords-report', 'all-datasets-keywords-report'])]
     public function getThemeKeywords(): ?string
     {
         $keywords = $this->getDatasetSubmission()?->getThemeKeywords();
@@ -1255,7 +1232,7 @@ class Dataset extends Entity
     /**
      * Get place keywords as string.
      */
-    #[Groups(['grp-dk-report'])]
+    #[Groups(['grp-datasets-keywords-report', 'all-datasets-keywords-report'])]
     public function getPlaceKeywords(): ?string
     {
         $keywords = $this->getDatasetSubmission()?->getPlaceKeywords();
@@ -1266,7 +1243,7 @@ class Dataset extends Entity
     /**
      * Get topic keywords as string.
      */
-    #[Groups(['grp-dk-report'])]
+    #[Groups(['grp-datasets-keywords-report', 'all-datasets-keywords-report'])]
     public function getTopicKeywords(): ?string
     {
         $keywords = $this->getDatasetSubmission()?->getTopicKeywords();
@@ -1286,10 +1263,31 @@ class Dataset extends Entity
         });
     }
 
+    /** Get keyword IDs by type */
+    public function getKeywordIdsByType(KeywordType $type): ?array
+    {
+        $ids = [];
+        $keywords = $this->getDatasetSubmission()?->getKeywords();
+
+        $filteredKeywords = $keywords?->filter(function (Keyword $keyword) use ($type) {
+            return $keyword->getType() === $type;
+        });
+
+        if (null === $filteredKeywords || $filteredKeywords->isEmpty()) {
+            return [];
+        }
+
+        foreach ($filteredKeywords as $keyword) {
+            $ids[] = $keyword->getID();
+        }
+
+        return $ids;
+    }
+
     /**
      * Get the dataset's Research Group name.
      */
-    #[Groups(['grp-dk-report'])]
+    #[Groups(['grp-datasets-keywords-report', 'all-datasets-keywords-report'])]
     public function getResearchGroupName(): string
     {
         return $this->getResearchGroup()->getName();
@@ -1298,7 +1296,7 @@ class Dataset extends Entity
     /**
      * Get the dataset's Funding Cycle name.
      */
-    #[Groups(['grp-dk-report'])]
+    #[Groups(['grp-datasets-keywords-report', 'all-datasets-keywords-report'])]
     public function getFundingCycleName(): string
     {
         return $this->getResearchGroup()->getFundingCycle()->getName();
