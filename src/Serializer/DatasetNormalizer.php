@@ -48,10 +48,12 @@ class DatasetNormalizer implements NormalizerInterface
                     if (null !== $displayPath && '' !== trim($displayPath)) {
                         // Remove root GCMD taxonomy prefixes so reports contain only the meaningful path.
                         if ('gcmdKeywords' === $keywordField) {
-                            $displayPath = preg_replace('/^(?:Science Keywords\s*>\s*)?(?:Earth Science\s*>\s*)?/i', '', $displayPath) ?? $displayPath;
+                            $displayPath = preg_replace('/^(?:Science Keywords(?:\s*>\s*|$))?(?:Earth Science(?:\s*>\s*|$))?/i', '', $displayPath) ?? $displayPath;
                         }
 
-                        $paths[] = $displayPath;
+                        if ('' !== trim($displayPath)) {
+                            $paths[] = $displayPath;
+                        }
                     }
                 }
 
