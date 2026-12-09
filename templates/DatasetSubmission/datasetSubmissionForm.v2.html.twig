@@ -22,7 +22,7 @@
                                 </label>
                             </div>
                             <select class="contactperson w-full" id="{{contact.person.vars.full_name}}" name="{{contact.person.vars.full_name}}" required="required">
-                            {% set selectPerson = contact.vars.data.person.id %}
+                            {% set selectPerson = contact.vars.data.person.id|default %}
                             {% for person in researchGroupPeople %}
                                 <option
                                     value="{{person.id}}" {{ (selectPerson == person.id) ? 'selected' : '' }}
