@@ -22,7 +22,7 @@
                                 </label>
                             </div>
                             <select class="contactperson w-full" id="{{contact.person.vars.full_name}}" name="{{contact.person.vars.full_name}}" required="required">
-                            {% set selectPerson = contact.vars.data.person.id %}
+                            {% set selectPerson = contact.vars.data.person.id|default %}
                             {% for person in researchGroupPeople %}
                                 <option
                                     value="{{person.id}}" {{ (selectPerson == person.id) ? 'selected' : '' }}
@@ -40,7 +40,7 @@
                             {{ form_row(contact.role, { attr: { class: 'contactrole' } }) }}
                         </div>
                         <div class="grid items-center justify-center">
-                            <div></div>
+                            <div class="pt-4"></div>
                             <button type="button" class="{{ contact.vars.data.primaryContact ? 'hidden' : 'visible' }} deleteContactButton button button-regular button-form">Delete</button>
                         </div>
                         <div class="col-span-2 bottom-hr">
