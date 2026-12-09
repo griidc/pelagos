@@ -262,7 +262,6 @@ document.addEventListener('DOMContentLoaded', () => {
           return `<div>${escape(data.lastname)}, ${escape(data.firstname)}</div>`;
         },
       },
-      plugins: ['clear_button'],
       onInitialize() {
         this.control_input.addEventListener('keydown', (e) => {
           if (e.key === 'Enter') {
