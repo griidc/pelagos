@@ -155,7 +155,7 @@
 
                 <div>
                     {{ form_label(form.topicKeywords) }}
-                    <select class="keywordinput" multiple="multiple" size="10" id="topic-keyword-select" required="required" name="{{ form.topicKeywords.vars.full_name }}">
+                    <select class="keywordinput topickeywords" multiple="multiple" size="10" id="topic-keyword-select" required="required" name="{{ form.topicKeywords.vars.full_name }}">
                         {% set order = 0 %}
                         {% for keyword in form.topicKeywords.vars.choices %}
                             {% set found = false  %}
