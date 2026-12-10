@@ -435,7 +435,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
     },
-    plugins: ['remove_button', 'clear_button'],
+    plugins: ['remove_button'],
     maxOptions: null,
     closeAfterSelect: true,
     create: false,
