@@ -22,7 +22,7 @@
                                 </label>
                             </div>
                             <select class="contactperson w-full" id="{{contact.person.vars.full_name}}" name="{{contact.person.vars.full_name}}" required="required">
-                            {% set selectPerson = contact.vars.data.person.id %}
+                            {% set selectPerson = contact.vars.data.person.id|default %}
                             {% for person in researchGroupPeople %}
                                 <option
                                     value="{{person.id}}" {{ (selectPerson == person.id) ? 'selected' : '' }}
@@ -155,7 +155,7 @@
 
                 <div>
                     {{ form_label(form.topicKeywords) }}
-                    <select class="keywordinput" multiple="multiple" size="10" id="topic-keyword-select" required="required" name="{{ form.topicKeywords.vars.full_name }}">
+                    <select class="keywordinput topickeywords" multiple="multiple" size="10" id="topic-keyword-select" required="required" name="{{ form.topicKeywords.vars.full_name }}">
                         {% set order = 0 %}
                         {% for keyword in form.topicKeywords.vars.choices %}
                             {% set found = false  %}
