@@ -296,8 +296,8 @@ document.addEventListener('DOMContentLoaded', () => {
     newContact.innerHTML = newContact.innerHTML.replace(/datasetContacts\[\d+\]/g, `datasetContacts[${index + 1}]`);
     newContact.innerHTML = newContact.innerHTML.replace(/datasetContacts_\d+_/g, `datasetContacts_${index + 1}_`);
     newContact.innerHTML = newContact.innerHTML.replace(/Primary/g, 'Additional');
-    const hr = newContact.querySelector('.top-hr > hr');
-    hr.classList.remove('hidden');
+    // const hr = newContact.querySelector('.top-hr > hr');
+    // hr.classList.remove('hidden');
 
     const selects = newContact.querySelectorAll('select');
     Array.from(selects).forEach((select) => {
