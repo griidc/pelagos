@@ -31,57 +31,6 @@ use Symfony\Component\Form\SubmitButton;
 class DIFController extends AbstractController
 {
     /**
-     * The old DIF.
-     *
-     * @param Request              $request          The Symfony request object.
-     * @param FormFactoryInterface $formFactory      The form factory.
-     * @param FundingOrgFilter     $fundingOrgFilter Utility to filter by funding organization.
-     *
-     * @return Response A Response instance.
-     */
-    #[Route(path: '/dif-old', name: 'pelagos_app_ui_dif_old')]
-    public function difOld(Request $request, FormFactoryInterface $formFactory, FundingOrgFilter $fundingOrgFilter)
-    {
-        $this->denyAccessUnlessGranted('IS_AUTHENTICATED_FULLY');
-
-        $dif = new DIF();
-        $form = $formFactory->createNamed('', DIFType::class, $dif);
-
-        $researchGroupIds = array();
-        if ($this->isGranted('ROLE_DATA_REPOSITORY_MANAGER')) {
-            $researchGroupIds = array('*');
-        } elseif ($this->getUser() instanceof Account) {
-            $researchGroups = $this->getUser()->getPerson()->getResearchGroups();
-            $researchGroupIds = array_map(
-                function ($researchGroup) {
-                    return $researchGroup->getId();
-                },
-                $researchGroups
-            );
-
-            if ($fundingOrgFilter->isActive()) {
-                $filterResearchGroupsIds = $fundingOrgFilter->getResearchGroupsIdArray();
-                $researchGroupIds = array_intersect($researchGroupIds, $filterResearchGroupsIds);
-            }
-        }
-
-
-        if (0 === count($researchGroupIds)) {
-            $researchGroupIds = array('!*');
-        }
-
-        return $this->render(
-            'DIF/dif.html.twig',
-            array(
-                'form' => $form->createView(),
-                'research_groups' => implode(',', $researchGroupIds),
-                'issueTrackingBaseUrl' => $_ENV['ISSUE_TRACKING_BASE_URL'],
-            )
-        );
-    }
-
-
-    /**
      * Redirect to DIF by research group.
      */
     #[Route(path: '/dif/{researchGroup}', name: 'pelagos_app_ui_dif_rg', requirements: ['researchGroup' => '\d+'])]
@@ -235,32 +184,9 @@ class DIFController extends AbstractController
         );
     }
 
-    #[Route(path: '/dif/get-research-groups', name: 'pelagos_dif_get_research_groups')]
-    public function getResearchGroups(ResearchGroupRepository $researchGroupRepository): Response
-    {
-        $researchGroups = [];
-
-        if ($this->isGranted('ROLE_DATA_REPOSITORY_MANAGER')) {
-            $researchGroups = $researchGroupRepository->findAll();
-        } elseif ($this->getUser() instanceof Account) {
-            $person = PersonUtil::getPersonFromUser($this->getUser());
-            $researchGroups = $person?->getResearchGroups() ?? [];
-        }
-
-        $researchGroupsArray = array_map(function (ResearchGroup $rg) {
-            return [
-                'id' => $rg->getId(),
-                'name' => $rg->getName(),
-            ];
-        }, $researchGroups);
-
-        usort($researchGroupsArray, function ($a, $b) {
-            return strcmp($a['name'], $b['name']);
-        });
-
-        return new JsonResponse(['ResearchGroups' => $researchGroupsArray]);
-    }
-
+    /**
+     * Get contacts for a specific research group.
+     */
     #[Route(path: '/dif/get-research-group-contacts/{id}', name: 'pelagos_dif_get_research_group_contacts')]
     public function getResearchGroupContacts(ResearchGroup $researchGroup): Response
     {
@@ -278,25 +204,5 @@ class DIFController extends AbstractController
         });
 
         return new JsonResponse(['Contacts' => $contacts]);
-    }
-
-    #[Route(path: '/dif/get-funders', name: 'pelagos_dif_get_funders')]
-    public function getFunders(FunderRepository $funderRepository): Response
-    {
-        $funders = $funderRepository->findAll();
-        $funderArray = array_map(function ($funder) {
-            return [
-                'id' => $funder->getId(),
-                'name' => $funder->getName(),
-            ];
-        }, $funders);
-
-        return new JsonResponse(['Funders' => $funderArray]);
-    }
-
-    #[Route(path: '/dif/check-research-group/{id}', name: 'pelagos_dif_check_research_group')]
-    public function checkResearchGroup(ResearchGroup $researchGroup): JsonResponse
-    {
-        return new JsonResponse(['locked' => $researchGroup->isLocked()]);
     }
 }
