@@ -177,7 +177,6 @@ document.addEventListener('DOMContentLoaded', () => {
     closeAfterSelect: true,
     hidePlaceholder: true,
     plugins: [
-      'clear_button',
       'dropdown_input',
     ],
     render: {
