@@ -367,7 +367,7 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   if (locked) {
-    const formFields = form.querySelectorAll('input, select, textarea, button');
+    const formFields = form.querySelectorAll('input, select, textarea, button:not(.button-navigation)');
     formFields.forEach((field) => {
       const formField = field;
       researchGroupSelect.disable();

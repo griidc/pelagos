@@ -35,10 +35,10 @@
             </div>
 
             <div class="flex justify-between gap-4">
-                <button type="button" class="button button-regular button-form" disabled>Previous</button>
+                <button type="button" class="button button-regular button-form button-navigation" disabled>Previous</button>
                 <div class="flex justify-between gap-4">
                     <button type="submit" class="button button-inverted button-form" saveAndContinue {{ isSubmitted ? 'title="This DIF is already submitted" disabled' }}>Save</button>
-                    <button type="button" class="button button-regular button-form" onclick="showSection('information')">Next</button>
+                    <button type="button" class="button button-regular button-form button-navigation" onclick="showSection('information')">Next</button>
                 </div>
             </div>
         </section>
@@ -140,10 +140,10 @@
             </div>
 
             <div class="flex justify-between gap-4">
-                <button type="button" class="button button-regular button-form" onclick="showSection('contact')">Previous</button>
+                <button type="button" class="button button-regular button-form button-navigation" onclick="showSection('contact')">Previous</button>
                 <div class="flex justify-between gap-4">
                     <button type="submit" class="button button-inverted button-form" saveAndContinue {{ isSubmitted ? 'title="This DIF is already submitted" disabled' }}>Save</button>
-                    <button type="button" class="button button-regular button-form" onclick="showSection('extent')">Next</button>
+                    <button type="button" class="button button-regular button-form button-navigation" onclick="showSection('extent')">Next</button>
                 </div>
             </div>
         </section>
@@ -207,10 +207,10 @@
             </div>
 
             <div class="flex justify-between gap-4">
-                <button type="button" class="button button-regular button-form" onclick="showSection('information')">Previous</button>
+                <button type="button" class="button button-regular button-form button-navigation" onclick="showSection('information')">Previous</button>
                 <div class="flex justify-between gap-4">
                     <button type="submit" class="button button-inverted button-form" saveAndContinue {{ isSubmitted ? 'title="This DIF is already submitted" disabled' }}>Save</button>
-                    <button type="button" class="button button-regular button-form" onclick="showSection('submit')">Next</button>
+                    <button type="button" class="button button-regular button-form button-navigation" onclick="showSection('submit')">Next</button>
                 </div>
             </div>
         </section>
@@ -233,7 +233,7 @@
             </div>
 
             <div class="flex justify-between gap-4">
-                <button type="button" class="button button-regular button-form" onclick="showSection('extent')">Previous</button>
+                <button type="button" class="button button-regular button-form button-navigation" onclick="showSection('extent')">Previous</button>
                 <div class="flex justify-between gap-4">
                     <button type="submit" class="button button-inverted button-form" saveAndContinue {{ isSubmitted ? 'title="This DIF is already submitted" disabled' }}>Save</button>
                     <button type="submit" class="button button-regular button-form" id="saveAndSubmit" name="saveAndSubmit" {{ isDRPM and not isSubmittable ? 'title="Only DIFs in the unsubmitted state can be submitted." disabled' }}>Submit</button>
