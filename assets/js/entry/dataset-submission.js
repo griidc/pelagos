@@ -1002,7 +1002,9 @@ document.addEventListener('DOMContentLoaded', () => {
     button.addEventListener('click', () => {
       const sectionId = button.dataset.showsection;
       showSection(sectionId);
-      saveSubmission();
+      if (!locked) {
+        saveSubmission();
+      }
     });
   });
 
@@ -1020,7 +1022,7 @@ document.addEventListener('DOMContentLoaded', () => {
         formField.disabled = true;
       });
     });
-    const formFields = form.querySelectorAll('input:not(.peer), select, textarea, button');
+    const formFields = form.querySelectorAll('input:not(.peer), select, textarea, button:not([data-showsection])');
     formFields.forEach((field) => {
       const formField = field;
       formField.disabled = true;
