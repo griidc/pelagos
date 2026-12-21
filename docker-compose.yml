@@ -9,6 +9,8 @@ services:
       - 5432:5432
     labels:
       com.symfony.server.service-ignore: true
+    volumes:
+      - postgis_data:/var/lib/postgresql/data
   elasticsearch:
     image: elastic/elasticsearch:7.17.28
     container_name: elasticsearch
@@ -18,3 +20,6 @@ services:
       ES_JAVA_OPTS: "-Xms512m -Xmx512m"
     ports:
       - 9200:9200
+
+volumes:
+  postgis_data:
