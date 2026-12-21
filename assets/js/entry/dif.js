@@ -56,6 +56,12 @@ document.addEventListener('DOMContentLoaded', () => {
     },
   );
 
+  const flashMessage = new FlashMessage(
+    document.getElementById('flash-container'),
+    'Please complete all required fields.',
+    'error',
+  );
+
   const formValidate = new JustValidate(form, {
     errorLabelStyle: {
       color: '#b81111',
@@ -255,7 +261,7 @@ document.addEventListener('DOMContentLoaded', () => {
         errorMessage: 'Date cannot be before start date.',
       },
     ])
-    .onValidate(({ isSubmitted }) => {
+    .onValidate(({ isValid, isSubmitted }) => {
       const sections = document.querySelectorAll('section[data-form-section]');
       Array.from(sections).forEach((section) => {
         let valid = true;
@@ -271,6 +277,10 @@ document.addEventListener('DOMContentLoaded', () => {
           } else {
             buttonErrorContainer?.classList.add('fa-xmark', 'error-label');
           }
+        }
+
+        if (!isValid && isSubmitted) {
+          flashMessage.show();
         }
       });
     })
