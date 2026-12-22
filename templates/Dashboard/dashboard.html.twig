@@ -83,13 +83,14 @@
             </div>
             <div class="flex justify-start mt-4">
                 {% if researchGroup.isLocked %}
-                    <span
-                        class="opacity-50 text-gray-600 border border-gray-600 font-medium rounded-full text-sm p-2.5 text-center inline-flex items-center cursor-not-allowed"
+                    <button
+                        disabled
+                        class="button button-regular button-form"
                         data-tippy-content="This research group is locked. You cannot create a new dataset in this group."
                     >
-                        <i class="fa-solid fa-plus"></i>
+                        <span>Create New Dataset</span>
                         <span class="sr-only">Create New Dataset (Disabled - Research Group Locked)</span>
-                    </span>
+                    </button>
                 {% else %}
                 <a
                     href="{{ path('pelagos_app_ui_dif_rg', {'researchGroup': researchGroup.id}) }}"

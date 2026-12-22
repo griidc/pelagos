@@ -50,6 +50,8 @@
 
   .button[disabled] {
     @apply cursor-not-allowed opacity-50;
+    @apply bg-gray-200;
+    @apply text-gray-500;
   }
 
 
