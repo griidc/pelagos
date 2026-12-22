@@ -55,9 +55,9 @@ document.addEventListener('DOMContentLoaded', () => {
     showEditControls: !locked,
     showDrawControls: !locked,
     showHomeButton: !locked,
-    allowDragging: !locked,
-    allowZoom: !locked,
-    allowFullScreen: !locked,
+    allowDragging: true,
+    allowZoom: true,
+    allowFullScreen: true,
   });
 
   const formValidate = new JustValidate(form, {
